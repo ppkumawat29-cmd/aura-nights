@@ -668,7 +668,7 @@
       skipBtn.addEventListener("click", dismissIntro);
     }
 
-    setTimeout(dismissIntro, 4300);
+    setTimeout(dismissIntro, 5400);
   }
 
   /* -------------------- INIT -------------------- */
