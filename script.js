@@ -644,8 +644,26 @@
     }
   });
 
+  /* -------------------- INTRO REVEAL -------------------- */
+  function runIntroReveal() {
+    const overlay = document.getElementById("introOverlay");
+    if (!overlay) {
+      document.body.classList.add("intro-done");
+      return;
+    }
+
+    setTimeout(() => {
+      overlay.classList.add("is-hidden");
+      document.body.classList.add("intro-done");
+      setTimeout(() => {
+        overlay.remove();
+      }, 900);
+    }, 1150);
+  }
+
   /* -------------------- INIT -------------------- */
   document.getElementById("footerYear").textContent = new Date().getFullYear();
+  runIntroReveal();
   syncHeaderAuth();
   renderVillas();
   populateReviewVillaSelect();

@@ -14,6 +14,15 @@
 </head>
 <body>
 
+  <!-- Opening Brand Curtain -->
+  <div class="intro-overlay" id="introOverlay" aria-hidden="true">
+    <div class="intro-inner">
+      <span class="intro-kicker">Private Estates &amp; Villa Stays</span>
+      <div class="intro-logo">Aura Nights</div>
+      <div class="intro-line"></div>
+    </div>
+  </div>
+
   <!-- Mobile Navigation Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
   <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
@@ -79,13 +88,21 @@
       </div>
 
       <div class="container hero-content">
-        <p class="eyebrow">Goa · Alibaug · Lonavala · Rajasthan</p>
-        <h1>Private Villas for Unhurried Gatherings</h1>
-        <p class="hero-lead">
+        <p class="eyebrow hero-stagger-1">Goa · Alibaug · Lonavala · Rajasthan</p>
+        <h1 class="hero-stagger-2">Private Villas for Unhurried Gatherings</h1>
+        <p class="hero-lead hero-stagger-3">
           Handpicked coastal homes, hillside retreats, and sound-ready party estates with full-time caretakers and private pools.
         </p>
+        <div class="hero-cta-row hero-stagger-4">
+          <a href="#villas" class="btn btn-accent btn-lg">Explore Estates</a>
+          <a href="#services" class="btn btn-hero-outline btn-lg">Our Hospitality</a>
+        </div>
+      </div>
+    </section>
 
-        <!-- Integrated Search & Filter Bar -->
+    <!-- Dedicated Search & Filter Bar (Below Hero Banner) -->
+    <section class="search-dock-section" aria-label="Search villas">
+      <div class="container">
         <form class="hero-search-bar" id="heroSearchForm">
           <div class="search-field">
             <label for="searchInput">Destination or Villa</label>
