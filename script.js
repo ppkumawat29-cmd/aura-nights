@@ -657,8 +657,8 @@
       document.body.classList.add("intro-done");
       setTimeout(() => {
         overlay.remove();
-      }, 900);
-    }, 1150);
+      }, 1450);
+    }, 1850);
   }
 
   /* -------------------- INIT -------------------- */
