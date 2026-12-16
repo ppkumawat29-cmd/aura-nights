@@ -94,6 +94,82 @@
     return list;
   }
 
+  const TOUR_GALLERY = {
+    interiors: [
+      "https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1600585154340-be6161a56a0c?q=80&w=1000&auto=format&fit=crop"
+    ],
+    bedrooms: [
+      "https://images.unsplash.com/photo-1616594039964-ae9021a400a0?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1582719478250-c89cae4dc85b?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1590490360182-c33d57733427?q=80&w=1000&auto=format&fit=crop"
+    ],
+    pools: [
+      "https://images.unsplash.com/photo-1576013551627-0cc20b96c2a7?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1572331165267-854da2b10ccc?q=80&w=1000&auto=format&fit=crop",
+      "https://images.unsplash.com/photo-1540541338287-41700207dee6?q=80&w=1000&auto=format&fit=crop"
+    ]
+  };
+
+  function getVillaTour(villa, idx = 0) {
+    if (Array.isArray(villa.tour) && villa.tour.length) return villa.tour;
+    const seed = Math.abs(idx) + (villa.name ? villa.name.length : 0);
+    return [
+      { label: "Exterior", url: villa.image || FALLBACK_IMG },
+      { label: "Inside Lounge", url: TOUR_GALLERY.interiors[seed % TOUR_GALLERY.interiors.length] },
+      { label: "Master Bedroom", url: TOUR_GALLERY.bedrooms[seed % TOUR_GALLERY.bedrooms.length] },
+      { label: "Poolside", url: TOUR_GALLERY.pools[seed % TOUR_GALLERY.pools.length] }
+    ];
+  }
+
+  function attachVillaTourListeners() {
+    document.querySelectorAll(".villa-card").forEach((card) => {
+      const slides = card.querySelectorAll(".tour-slide");
+      const labelEl = card.querySelector(".tour-label");
+      const fillEl = card.querySelector(".tour-progress-fill");
+      if (!slides.length) return;
+
+      let timer = null;
+      let step = 0;
+
+      function showStep(idx) {
+        slides.forEach((s, i) => s.classList.toggle("active", i === idx));
+        const activeSlide = slides[idx];
+        if (labelEl && activeSlide) labelEl.textContent = activeSlide.dataset.label || "Tour";
+        if (fillEl) fillEl.style.width = `${((idx + 1) / slides.length) * 100}%`;
+      }
+
+      function startTour() {
+        if (timer) return;
+        // Hydrate lazy tour images on first hover
+        slides.forEach((s) => {
+          if (!s.src && s.dataset.src) s.src = s.dataset.src;
+        });
+        card.classList.add("tour-active");
+        step = 1; // Start immediately with Inside Lounge so hover feels instant
+        showStep(step);
+        timer = setInterval(() => {
+          step = (step + 1) % slides.length;
+          showStep(step);
+        }, 1500);
+      }
+
+      function stopTour() {
+        if (timer) {
+          clearInterval(timer);
+          timer = null;
+        }
+        card.classList.remove("tour-active");
+        if (labelEl) labelEl.textContent = "Hover for Tour";
+        if (fillEl) fillEl.style.width = "25%";
+        slides.forEach((s, i) => s.classList.toggle("active", i === 0));
+      }
+
+      card.addEventListener("mouseenter", startTour);
+      card.addEventListener("mouseleave", stopTour);
+    });
+  }
+
   function renderVillas() {
     const grid = document.getElementById("productGrid");
     const countEl = document.getElementById("resultsCount");
@@ -116,20 +192,31 @@
     }
 
     grid.innerHTML = villas
-      .map((v) => {
+      .map((v, idx) => {
         const name = AuraStore.escapeHtml(v.name);
         const loc = AuraStore.escapeHtml(v.location || "India");
         const cat = AuraStore.escapeHtml(v.category || "Private Villa");
         const img = AuraStore.escapeHtml(v.image || FALLBACK_IMG);
         const rating = Number(v.rating || 4.8).toFixed(1);
         const price = AuraStore.formatINR(v.price);
+        const tour = getVillaTour(v, idx);
+
+        const slidesHtml = tour
+          .map(
+            (stop, sIdx) =>
+              `<img class="tour-slide ${sIdx === 0 ? "active" : ""}" data-src="${AuraStore.escapeHtml(stop.url)}" data-label="${AuraStore.escapeHtml(stop.label)}" alt="${name} — ${AuraStore.escapeHtml(stop.label)}" />`
+          )
+          .join("");
 
         return `
           <article class="villa-card">
             <div class="villa-media">
               <img src="${img}" alt="${name}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" />
+              <div class="villa-tour-layer">${slidesHtml}</div>
               <span class="villa-cat-tag">${cat}</span>
               <span class="villa-rating-tag"><i class="fa-solid fa-star"></i> ${rating}</span>
+              <div class="tour-hud"><span class="tour-dot"></span><span class="tour-label">Hover for Tour</span></div>
+              <div class="tour-progress-track"><div class="tour-progress-fill"></div></div>
             </div>
             <div class="villa-body">
               <p class="villa-location">${loc}</p>
@@ -149,6 +236,8 @@
         `;
       })
       .join("");
+
+    attachVillaTourListeners();
   }
 
   window.resetFilters = function () {
@@ -231,6 +320,29 @@
     const imgEl = document.getElementById("modalVillaImage");
     imgEl.src = villa.image || FALLBACK_IMG;
     imgEl.alt = villa.name;
+
+    const tourStrip = document.getElementById("modalVillaTourStrip");
+    if (tourStrip) {
+      const tourStops = getVillaTour(villa, 0);
+      tourStrip.innerHTML = tourStops
+        .map(
+          (stop, i) => `
+          <button type="button" class="modal-tour-thumb ${i === 0 ? "active" : ""}" data-url="${AuraStore.escapeHtml(stop.url)}">
+            <img src="${AuraStore.escapeHtml(stop.url)}" alt="${AuraStore.escapeHtml(stop.label)}" />
+            <span>${AuraStore.escapeHtml(stop.label)}</span>
+          </button>
+        `
+        )
+        .join("");
+
+      tourStrip.querySelectorAll(".modal-tour-thumb").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          imgEl.src = btn.dataset.url;
+          tourStrip.querySelectorAll(".modal-tour-thumb").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+        });
+      });
+    }
     document.getElementById("modalVillaCategory").textContent = villa.category || "Private Villa";
     document.getElementById("modalVillaLocation").textContent = villa.location || "India";
     document.getElementById("modalVillaTitle").textContent = villa.name;
