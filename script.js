@@ -647,18 +647,28 @@
   /* -------------------- INTRO REVEAL -------------------- */
   function runIntroReveal() {
     const overlay = document.getElementById("introOverlay");
+    const skipBtn = document.getElementById("introSkipBtn");
     if (!overlay) {
       document.body.classList.add("intro-done");
       return;
     }
 
-    setTimeout(() => {
+    let dismissed = false;
+    function dismissIntro() {
+      if (dismissed) return;
+      dismissed = true;
       overlay.classList.add("is-hidden");
       document.body.classList.add("intro-done");
       setTimeout(() => {
         overlay.remove();
       }, 1450);
-    }, 1850);
+    }
+
+    if (skipBtn) {
+      skipBtn.addEventListener("click", dismissIntro);
+    }
+
+    setTimeout(dismissIntro, 4300);
   }
 
   /* -------------------- INIT -------------------- */
