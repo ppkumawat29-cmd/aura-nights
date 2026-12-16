@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Aura Nights — Private Villas &amp; Event Estates</title>
+  <meta name="description" content="Book handpicked private villas, beachfront homes, and sound-ready party estates across Goa, Alibaug, Lonavala, and Rajasthan." />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Mobile Navigation Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <div class="drawer-header">
+      <div class="brand-lockup">
+        <span class="brand-name">Aura Nights</span>
+        <span class="brand-sub">Private Estates</span>
+      </div>
+      <button type="button" class="icon-btn" id="closeDrawerBtn" aria-label="Close menu">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+    </div>
+    <nav class="drawer-nav">
+      <a href="#home" class="drawer-link">Home</a>
+      <a href="#villas" class="drawer-link">Villas</a>
+      <a href="#services" class="drawer-link">Hospitality</a>
+      <a href="#bookings" class="drawer-link">My Bookings</a>
+      <a href="#reviews" class="drawer-link">Guest Reviews</a>
+      <a href="admin/admin.html" class="drawer-link drawer-admin">Partner Portal</a>
+    </nav>
+    <div class="drawer-footer" id="drawerAuthArea">
+      <button type="button" class="btn btn-outline btn-full" onclick="openLogin(); closeDrawer();">Sign In</button>
+      <button type="button" class="btn btn-primary btn-full" onclick="openSignup(); closeDrawer();">Create Account</button>
+    </div>
+  </aside>
+
+  <!-- Sticky Site Header -->
+  <header class="site-header" id="siteHeader">
+    <div class="container header-inner">
+      <div class="header-left">
+        <button type="button" class="icon-btn mobile-only" id="menuBtn" aria-label="Open menu">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+        <a href="#home" class="brand-lockup">
+          <span class="brand-name">Aura Nights</span>
+          <span class="brand-sub">Private Estates</span>
+        </a>
+      </div>
+
+      <nav class="desktop-nav" aria-label="Primary navigation">
+        <a href="#villas">Villas</a>
+        <a href="#services">Hospitality</a>
+        <a href="#bookings">My Bookings</a>
+        <a href="#reviews">Reviews</a>
+      </nav>
+
+      <div class="header-actions" id="headerActions">
+        <button type="button" class="btn btn-ghost" onclick="openLogin()">Sign In</button>
+        <button type="button" class="btn btn-primary" onclick="openSignup()">Create Account</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-media">
+        <img
+          src="https://images.unsplash.com/photo-1505693416388-ac5ce068fe85?q=80&w=1600&auto=format&fit=crop"
+          alt="Warmly lit private villa living room opening to an evening terrace"
+        />
+        <div class="hero-scrim"></div>
+      </div>
+
+      <div class="container hero-content">
+        <p class="eyebrow">Goa · Alibaug · Lonavala · Rajasthan</p>
+        <h1>Private Villas for Unhurried Gatherings</h1>
+        <p class="hero-lead">
+          Handpicked coastal homes, hillside retreats, and sound-ready party estates with full-time caretakers and private pools.
+        </p>
+
+        <!-- Integrated Search & Filter Bar -->
+        <form class="hero-search-bar" id="heroSearchForm">
+          <div class="search-field">
+            <label for="searchInput">Destination or Villa</label>
+            <div class="input-with-icon">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <input type="text" id="searchInput" placeholder="Search Goa, Alibaug, Pool Villa..." />
+            </div>
+          </div>
+
+          <div class="search-field">
+            <label for="heroCategory">Estate Style</label>
+            <select id="heroCategory">
+              <option value="All">All Estates</option>
+              <option value="Beachfront">Beachfront</option>
+              <option value="Poolside">Poolside</option>
+              <option value="Hillside">Hillside</option>
+              <option value="Party Mansions">Party Mansions</option>
+            </select>
+          </div>
+
+          <div class="search-field">
+            <label for="heroGuests">Group Size</label>
+            <select id="heroGuests">
+              <option value="0">Any size</option>
+              <option value="10">10+ Guests</option>
+              <option value="15">15+ Guests</option>
+              <option value="20">20+ Guests</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-accent search-submit">
+            Find Villas
+          </button>
+        </form>
+      </div>
+    </section>
+
+    <!-- Curated Villas Collection -->
+    <section class="section villas-section" id="villas">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-kicker">The Collection</p>
+            <h2>Curated Party Villas &amp; Private Stays</h2>
+          </div>
+          <div class="collection-controls">
+            <span class="results-count" id="resultsCount">Loading estates...</span>
+            <select id="sortSelect" aria-label="Sort villas">
+              <option value="recommended">Recommended</option>
+              <option value="price-asc">Price: Low to High</option>
+              <option value="price-desc">Price: High to Low</option>
+              <option value="rating-desc">Highest Rated</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-pills" id="categoryPills" role="tablist" aria-label="Filter by estate style">
+          <button type="button" class="pill active" data-category="All">All Estates</button>
+          <button type="button" class="pill" data-category="Beachfront">Beachfront</button>
+          <button type="button" class="pill" data-category="Poolside">Poolside</button>
+          <button type="button" class="pill" data-category="Hillside">Hillside</button>
+          <button type="button" class="pill" data-category="Party Mansions">Party Mansions</button>
+        </div>
+
+        <div class="product-grid" id="productGrid"></div>
+      </div>
+    </section>
+
+    <!-- Signature Hospitality -->
+    <section class="section services-section" id="services">
+      <div class="container">
+        <div class="services-intro">
+          <p class="section-kicker">Included Standards</p>
+          <h2>Hospitality Built Around Privacy</h2>
+          <p>
+            Every Aura Nights property is inspected in person before listing. Your booking includes on-ground support without intruding on your gathering.
+          </p>
+        </div>
+
+        <div class="services-grid">
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-regular fa-snowflake"></i></div>
+            <h3>Climate-Controlled Suites</h3>
+            <p>All bedrooms and indoor lounges feature quiet split air-conditioning and blackout drapery for restful mornings.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-sparkles"></i></div>
+            <h3>Daily Housekeeping</h3>
+            <p>Fresh hotel-grade linens, sanitized pool decks, and morning tidy-up scheduled around your group's pace.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-bell-concierge"></i></div>
+            <h3>On-Site Estate Caretaker</h3>
+            <p>A dedicated caretaker stays in separate staff quarters to assist with check-in, ice, glassware, and local errands.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-utensils"></i></div>
+            <h3>Private Chef &amp; Catering</h3>
+            <p>Request home-style coastal spreads, live barbecue stations, or curated multi-course party menus on demand.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-volume-high"></i></div>
+            <h3>Event &amp; Audio Ready</h3>
+            <p>High-output Bluetooth audio systems, warm architectural lighting, and noise-friendly perimeters at select estates.</p>
+          </article>
+
+          <article class="service-card">
+            <div class="service-icon"><i class="fa-solid fa-shield-halved"></i></div>
+            <h3>Gated 24/7 Security</h3>
+            <p>Walled private compounds, verified staff, and secure off-street parking for every guest vehicle.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- My Bookings Section -->
+    <section class="section bookings-section" id="bookings">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-kicker">Reservations</p>
+            <h2>Your Upcoming &amp; Past Bookings</h2>
+          </div>
+          <div id="bookingsActionSlot"></div>
+        </div>
+        <div id="userBookingsContainer" class="bookings-container"></div>
+      </div>
+    </section>
+
+    <!-- Guest Reviews -->
+    <section class="section reviews-section" id="reviews">
+      <div class="container">
+        <div class="section-header-row">
+          <div>
+            <p class="section-kicker">Guest Notes</p>
+            <h2>Verified Stay Reviews</h2>
+          </div>
+        </div>
+
+        <div class="reviews-layout">
+          <div class="reviews-grid" id="reviewsGrid"></div>
+
+          <aside class="review-form-card">
+            <h3>Share Your Experience</h3>
+            <p class="muted-text">Stayed at an Aura Nights villa? Leave a note for future guests.</p>
+            <form id="reviewForm">
+              <div class="form-group">
+                <label for="reviewVillaSelect">Select Villa</label>
+                <select id="reviewVillaSelect" required></select>
+              </div>
+              <div class="form-group">
+                <label for="reviewRating">Rating</label>
+                <select id="reviewRating" required>
+                  <option value="5">5 — Exceptional</option>
+                  <option value="4">4 — Very Good</option>
+                  <option value="3">3 — Good</option>
+                  <option value="2">2 — Fair</option>
+                  <option value="1">1 — Needs Work</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label for="reviewComment">Your Review</label>
+                <textarea id="reviewComment" rows="4" placeholder="How was the property, staff, and atmosphere?" required></textarea>
+              </div>
+              <p class="form-error" id="reviewError"></p>
+              <button type="submit" class="btn btn-primary btn-full">Publish Review</button>
+            </form>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Site Footer -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <div class="brand-lockup">
+          <span class="brand-name">Aura Nights</span>
+          <span class="brand-sub">Private Estates</span>
+        </div>
+        <p>Curated private villas and celebration houses across India's favourite coastal and hillside getaways.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Explore</h4>
+        <a href="#villas">All Villas</a>
+        <a href="#services">Hospitality</a>
+        <a href="#bookings">My Bookings</a>
+        <a href="#reviews">Guest Reviews</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Destinations</h4>
+        <a href="#villas" onclick="quickFilterLocation('Goa')">North Goa</a>
+        <a href="#villas" onclick="quickFilterLocation('Alibaug')">Alibaug</a>
+        <a href="#villas" onclick="quickFilterLocation('Lonavala')">Lonavala</a>
+        <a href="#villas" onclick="quickFilterLocation('Rajasthan')">Jaipur &amp; Udaipur</a>
+      </div>
+
+      <div class="footer-col">
+        <h4>Concierge &amp; Partners</h4>
+        <a href="mailto:concierge@auranights.in">concierge@auranights.in</a>
+        <span class="footer-phone">+91 98204 11290</span>
+        <a href="admin/admin.html" class="footer-admin-link">Admin &amp; Estate Portal →</a>
+      </div>
+    </div>
+
+    <div class="container footer-bottom">
+      <p>&copy; <span id="footerYear">2026</span> Aura Nights Hospitality. All rights reserved.</p>
+      <p class="footer-note">Instant reservation confirmation · Verified properties</p>
+    </div>
+  </footer>
+
+  <!-- Villa Detail & Booking Modal -->
+  <div class="modal-backdrop" id="bookingPopup" role="dialog" aria-modal="true" aria-labelledby="modalVillaTitle">
+    <div class="modal-card modal-lg">
+      <button type="button" class="modal-close" onclick="closeBookingPopup()" aria-label="Close modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+
+      <div class="villa-modal-grid">
+        <div class="villa-modal-left">
+          <div class="villa-modal-img-wrap">
+            <img id="modalVillaImage" src="" alt="" />
+            <span class="villa-modal-badge" id="modalVillaCategory"></span>
+          </div>
+          <div class="villa-modal-info">
+            <p class="villa-modal-loc" id="modalVillaLocation"></p>
+            <h2 id="modalVillaTitle">Villa Name</h2>
+            <div class="villa-modal-specs" id="modalVillaSpecs"></div>
+            <p class="villa-modal-desc" id="modalVillaDesc"></p>
+            <div class="amenities-list" id="modalVillaAmenities"></div>
+          </div>
+        </div>
+
+        <div class="villa-modal-right">
+          <div class="booking-panel">
+            <div class="booking-price-row">
+              <span class="booking-rate" id="modalVillaPrice">₹18,000</span>
+              <span class="booking-per">/ night</span>
+            </div>
+
+            <form id="bookingForm">
+              <div class="form-group">
+                <label for="bookingDate">Check-in Date</label>
+                <input type="date" id="bookingDate" required />
+              </div>
+
+              <div class="form-row-2">
+                <div class="form-group">
+                  <label for="bookingNights">Nights</label>
+                  <select id="bookingNights">
+                    <option value="1">1 Night</option>
+                    <option value="2" selected>2 Nights</option>
+                    <option value="3">3 Nights</option>
+                    <option value="4">4 Nights</option>
+                    <option value="5">5 Nights</option>
+                    <option value="7">7 Nights</option>
+                  </select>
+                </div>
+
+                <div class="form-group">
+                  <label for="bookingGuests">Guests</label>
+                  <input type="number" id="bookingGuests" min="1" max="30" value="8" required />
+                </div>
+              </div>
+
+              <div class="price-breakdown">
+                <div class="breakdown-line">
+                  <span id="breakdownLabel">₹18,000 × 2 nights</span>
+                  <span id="breakdownSubtotal">₹36,000</span>
+                </div>
+                <div class="breakdown-line">
+                  <span>Estate Caretaker &amp; Linen</span>
+                  <span>Included</span>
+                </div>
+                <div class="breakdown-total">
+                  <span>Total</span>
+                  <span id="breakdownTotal">₹36,000</span>
+                </div>
+              </div>
+
+              <p class="form-error" id="bookingError"></p>
+
+              <button type="submit" class="btn btn-accent btn-full btn-lg">
+                Confirm Reservation
+              </button>
+              <p class="booking-disclaimer">No prepayment needed to hold your date. Instant confirmation.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Signup Modal -->
+  <div class="modal-backdrop" id="signupPopup" role="dialog" aria-modal="true" aria-labelledby="signupTitle">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" onclick="closeSignup()" aria-label="Close signup modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <p class="section-kicker">Guest Membership</p>
+      <h2 id="signupTitle">Create Your Account</h2>
+      <p class="muted-text">Save your details for faster villa reservations and booking management.</p>
+
+      <form id="signupForm" class="auth-form">
+        <div class="form-group">
+          <label for="signupName">Full Name</label>
+          <input type="text" id="signupName" placeholder="Aarav Mehta" required />
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="signupEmail">Email Address</label>
+            <input type="email" id="signupEmail" placeholder="name@example.com" required />
+          </div>
+          <div class="form-group">
+            <label for="signupMobile">Mobile Number</label>
+            <input type="tel" id="signupMobile" placeholder="9820411290" required />
+          </div>
+        </div>
+        <div class="form-row-2">
+          <div class="form-group">
+            <label for="signupPassword">Password</label>
+            <input type="password" id="signupPassword" placeholder="Min. 6 characters" required />
+          </div>
+          <div class="form-group">
+            <label for="confirmPassword">Confirm Password</label>
+            <input type="password" id="confirmPassword" placeholder="Re-enter password" required />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="signupAddress">City / Address</label>
+          <input type="text" id="signupAddress" placeholder="Bandra West, Mumbai" required />
+        </div>
+        <div class="form-group">
+          <label for="signupImage">Profile Photo (Optional)</label>
+          <input type="file" id="signupImage" accept="image/*" />
+        </div>
+        <p class="form-error" id="signupError"></p>
+        <button type="submit" class="btn btn-primary btn-full">Create Account</button>
+        <p class="auth-switch">
+          Already registered? <button type="button" class="link-btn" onclick="closeSignup(); openLogin();">Sign in</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Login Modal -->
+  <div class="modal-backdrop" id="loginPopup" role="dialog" aria-modal="true" aria-labelledby="loginTitle">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" onclick="closeLogin()" aria-label="Close login modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <p class="section-kicker">Welcome Back</p>
+      <h2 id="loginTitle">Sign In to Aura Nights</h2>
+      <p class="muted-text">Demo guest: <code>aarav@auranights.in</code> / <code>password123</code></p>
+
+      <form id="loginForm" class="auth-form">
+        <div class="form-group">
+          <label for="loginEmail">Email Address</label>
+          <input type="email" id="loginEmail" placeholder="name@example.com" required />
+        </div>
+        <div class="form-group">
+          <label for="loginPassword">Password</label>
+          <input type="password" id="loginPassword" placeholder="Enter your password" required />
+        </div>
+        <p class="form-error" id="loginError"></p>
+        <button type="submit" class="btn btn-primary btn-full">Sign In</button>
+        <p class="auth-switch">
+          New to Aura Nights? <button type="button" class="link-btn" onclick="closeLogin(); openSignup();">Create an account</button>
+        </p>
+      </form>
+    </div>
+  </div>
+
+  <!-- Profile Modal -->
+  <div class="modal-backdrop" id="profilePopup" role="dialog" aria-modal="true" aria-labelledby="profileName">
+    <div class="modal-card modal-sm">
+      <button type="button" class="modal-close" onclick="closeProfile()" aria-label="Close profile modal">
+        <i class="fa-solid fa-xmark"></i>
+      </button>
+      <div class="profile-header">
+        <div class="profile-avatar" id="profileAvatar"></div>
+        <div>
+          <h2 id="profileName">Guest</h2>
+          <p class="profile-badge">Verified Guest</p>
+        </div>
+      </div>
+      <div class="profile-details" id="profileData"></div>
+      <div class="profile-actions">
+        <a href="#bookings" class="btn btn-outline btn-full" onclick="closeProfile()">View My Bookings</a>
+        <button type="button" class="btn btn-danger btn-full" onclick="logoutUser()">Sign Out</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="data/store.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
